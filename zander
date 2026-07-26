@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para sa Aking Bibi 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffe6e9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Hearts */
+        .heart-bg {
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* Envelope Styling */
+        .envelope-wrapper {
+            background-color: #ff758f;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .click-instruction {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Letter Styling (Hidden initially) */
+        .letter-card {
+            display: none;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 2px solid #ffb6c1;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-card h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .letter-card p {
+            color: #4a4a4a;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .signature {
+            text-align: right !important;
+            font-weight: bold;
+            color: #ff4d6d !important;
+            margin-top: 25px;
+        }
+
+        .btn-replay {
+            margin-top: 15px;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-replay:hover {
+            background-color: #c9184a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Envelope View -->
+        <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+            <div class="envelope-icon">💌</div>
+            <div class="click-instruction">May sulat ako para sa'yo, avoidant baby!<br><small>(Pindutin mo rito 💖)</small></div>
+        </div>
+
+        <!-- Letter View -->
+        <div class="letter-card" id="letter">
+            <h1>Para sa Pinakamaganda Kong avoidant 🌹</h1>
+            
+            <p>to my avoidant baby,</p>
+            
+            <p>Gusto ko lang ipaalaala sa'yo kung gaano ka kahalaga sa akin. Araw-araw, nagpapasalamat ako kasi dumating ka sa buhay ko. Ikaw 'yong nagbibigay ng kulay at saya sa mga simpleng araw ko.</p>
+            
+            <p>Salamat sa lahat ng lambing, pag-unawa, at pagmamahal. Pasensya ka na rin sa mga oras na pasaway ako, ha? Tandaan mo na palagi lang akong nandito para suportahan at mahalin ka.</p>
+            
+            <p>Manatili ka sanang masaya at alagaan mo lagi ang sarili mo. Mahal na mahal kita, sobra! ❤️</p>
+            
+            <p class="signature">Nagmamahal,<br>Ang Bibi Mo 💖</p>
+
+            <button class="btn-replay" onclick="closeLetter()">Isara ang Sulat ✉️</button>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+        }
+
+        function closeLetter() {
+            document.getElementById('letter').style.display = 'none';
+            document.getElementById('envelope').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
